@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM golang:1.27.0-alpine AS build
+FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine AS build
 ARG TARGETARCH
 
 WORKDIR /src
@@ -9,7 +9,7 @@ RUN CGO_ENABLED=0 GOARCH=${TARGETARCH} go build -trimpath -ldflags="-s -w" -o /o
     && CGO_ENABLED=0 GOARCH=${TARGETARCH} go build -trimpath -ldflags="-s -w" -o /out/migrate ./cmd/migrate \
     && CGO_ENABLED=0 GOARCH=${TARGETARCH} go build -trimpath -ldflags="-s -w" -o /out/cutover-check ./cmd/cutover-check
 
-FROM alpine:3.24
+FROM alpine:3.25
 LABEL io.oh-my-aihub.schema-epoch="23"
 LABEL io.oh-my-aihub.fixed-test-admin="1"
 RUN addgroup -S app && adduser -S -G app app
